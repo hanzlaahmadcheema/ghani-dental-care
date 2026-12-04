@@ -85,7 +85,7 @@ export const serviceGroups: ServiceGroup[] = [
   {
     title: "Cleaning & Prevention",
     blurb:
-      "Scaling and polishing is a professional dental cleaning procedure that removes plaque, tartar (calculus), and surface stains from your teeth — above and below the gum line.",
+      "Scaling and polishing is a professional dental cleaning procedure that removes plaque, tartar (calculus), and surface stains from your teeth — above and below the gum line. Cavity protection refers to the practices and treatments used to prevent or minimize tooth decay and the formation of cavities.",
     items: [
       "Scaling & polishing",
       "Cavity protection",
