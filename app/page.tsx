@@ -14,9 +14,11 @@ import {
   ChatBubbleLeftRightIcon,
   EnvelopeIcon,
 } from "@heroicons/react/24/outline";
-import { clinic, hours, serviceGroups, team, reviews, faqs } from "@/lib/content";
+import { clinic, hours, serviceGroups, team, reviews, faqs, gallery } from "@/lib/content";
 import { BookForm } from "@/components/BookForm";
 import { Reveal } from "@/components/Reveal";
+import { Stats } from "@/components/Stats";
+import { ClinicPhoto } from "@/components/ClinicPhoto";
 
 const GROUP_ICONS = [
   SparklesIcon,
@@ -143,24 +145,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ---------- TRUST STRIP ---------- */}
-      <section className="border-y border-teal-100 bg-teal-50" aria-label="Why patients choose us">
-        <div className="container-responsive grid grid-cols-2 gap-x-4 gap-y-5 py-6 md:grid-cols-4">
-          {[
-            { strong: "5.0 / 5", sub: "212 Google reviews" },
-            { strong: "Open till 10 PM", sub: "Monday – Friday evenings" },
-            { strong: "Team of 5 dentists", sub: "Orthodontics, surgery & general" },
-            { strong: "All ages", sub: "Children to grandparents" },
-          ].map((f, i) => (
-            <Reveal key={f.strong} delay={(i % 4) as 0 | 1 | 2 | 3}>
-            <div className="border-l-2 border-teal-200 pl-4">
-              <p className="font-extrabold text-teal-800">{f.strong}</p>
-              <p className="text-sm text-muted">{f.sub}</p>
-            </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+      {/* ---------- STATS — animated counters, verified numbers only ---------- */}
+      <Stats />
 
       {/* ---------- SERVICES ---------- */}
       <section id="services" className="scroll-mt-24 py-16 md:py-24" aria-labelledby="services-heading">
@@ -168,7 +154,7 @@ export default function HomePage() {
           <Reveal>
           <SectionHeading
             title="Everything your smile needs, in one place"
-            intro="From a six-monthly cleaning to braces that take a year — here is what we do, and what each visit looks like."
+            intro="At Ghani Dental Care, we believe every smile tells a story — and we're here to make yours shine with health, confidence, and beauty."
           />
           </Reveal>
 
@@ -180,14 +166,29 @@ export default function HomePage() {
                 <Reveal key={group.title} variant={i % 2 === 0 ? "left" : "right"}>
                 <article className="grid items-center gap-6 md:grid-cols-2 md:gap-10">
                   <div className={`overflow-hidden rounded-2xl shadow-lg ${i % 2 === 1 ? "md:order-2" : ""}`}>
-                    <img
-                      src={group.image}
-                      alt={group.imageAlt ?? ""}
-                      width={1600}
-                      height={1067}
-                      loading="lazy"
-                      className="h-64 w-full object-cover md:h-80"
-                    />
+                    {group.imageOwn ? (
+                      <ClinicPhoto
+                        src={group.image!}
+                        alt={group.imageAlt ?? ""}
+                        width={686}
+                        height={500}
+                        className="h-64 w-full object-cover md:h-80"
+                      />
+                    ) : (
+                      <img
+                        src={group.image}
+                        alt={group.imageAlt ?? ""}
+                        width={1600}
+                        height={1067}
+                        loading="lazy"
+                        className="h-64 w-full object-cover md:h-80"
+                      />
+                    )}
+                    {group.imageOwn && (
+                      <p className="bg-white px-4 py-2 text-xs text-muted">
+                        Photo from the clinic&apos;s own website
+                      </p>
+                    )}
                   </div>
                   <div className={i % 2 === 1 ? "md:order-1" : ""}>
                     <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
@@ -380,7 +381,7 @@ export default function HomePage() {
               </p>
             </div>
           </div>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {reviews.map((r, i) => (
               <Reveal key={r.quote.slice(0, 24)} delay={(i % 3) as 0 | 1 | 2 | 3}>
               <figure className="rounded-2xl bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
@@ -392,6 +393,38 @@ export default function HomePage() {
                 </blockquote>
                 <figcaption className="mt-4 text-sm text-muted">
                   {r.note}
+                </figcaption>
+              </figure>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- FROM THE CLINIC — the clinic's own photos ---------- */}
+      <section id="gallery" className="scroll-mt-24 py-16 md:py-24" aria-labelledby="gallery-heading">
+        <div className="container-responsive">
+          <Reveal>
+          <SectionHeading
+            title="From the clinic"
+            intro="Photos from the clinic's own website gallery — real treatment, real patients, real care."
+          />
+          </Reveal>
+          <div className="mt-10 grid gap-5 sm:grid-cols-3">
+            {gallery.map((photo, i) => (
+              <Reveal key={photo.src} delay={(i % 3) as 0 | 1 | 2 | 3}>
+              <figure className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lg">
+                <div className="overflow-hidden">
+                  <ClinicPhoto
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={686}
+                    height={500}
+                    className="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-105 md:h-60"
+                  />
+                </div>
+                <figcaption className="px-5 py-4 font-semibold text-ink">
+                  {photo.caption}
                 </figcaption>
               </figure>
               </Reveal>
@@ -559,7 +592,7 @@ export default function HomePage() {
             <Reveal>
             <SectionHeading
               title="Book a visit"
-              intro="Request an appointment and we will call you back to confirm your time. Prefer to talk now? WhatsApp or call us directly."
+              intro="Fill in the form and it lands directly in the clinic's WhatsApp — no waiting for a call-back, no email queue. Prefer to talk now? WhatsApp or call us directly."
             />
             </Reveal>
             <p className="mt-6 flex items-center gap-3 text-lg font-bold text-teal-800">
@@ -588,6 +621,30 @@ export default function HomePage() {
               <MapPinIcon className="mt-1 h-5 w-5 shrink-0" aria-hidden="true" />
               {clinic.address}
             </p>
+            <div className="mt-6 border-t border-teal-100 pt-5">
+              <p className="text-sm font-bold uppercase tracking-wide text-teal-800">
+                Follow the clinic
+              </p>
+              <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                {[
+                  { label: "Facebook", href: clinic.social.facebook },
+                  { label: "Instagram", href: clinic.social.instagram },
+                  { label: "LinkedIn", href: clinic.social.linkedin },
+                  { label: "YouTube", href: clinic.social.youtube },
+                ].map((s) => (
+                  <li key={s.label}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-11 items-center font-bold text-teal-800 underline-offset-4 hover:underline"
+                    >
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
           </Reveal>
           <Reveal variant="right">

@@ -1,10 +1,28 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { CheckCircleIcon, ChatBubbleLeftRightIcon } from "@heroicons/react/24/outline";
 import { clinic, serviceGroups } from "@/lib/content";
 
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+function buildWhatsAppUrl(
+  name: string,
+  phone: string,
+  service: string,
+  day: string,
+  message: string,
+): string {
+  const lines = [
+    "Assalam-o-Alaikum, I'd like to book an appointment at Ghani Dental Care.",
+    `Name: ${name.trim()}`,
+    `Phone: ${phone.trim()}`,
+    `Treatment: ${service}`,
+    `Preferred day: ${day}`,
+  ];
+  if (message.trim().length > 0) lines.push(`Details: ${message.trim()}`);
+  return `https://wa.me/923334984980?text=${encodeURIComponent(lines.join("\n"))}`;
+}
 
 export function BookForm() {
   const [name, setName] = useState("");
@@ -14,6 +32,9 @@ export function BookForm() {
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<{ name?: string; phone?: string }>({});
   const [done, setDone] = useState(false);
+  const [waUrl, setWaUrl] = useState("");
+  const nameRef = useRef<HTMLInputElement>(null);
+  const phoneRef = useRef<HTMLInputElement>(null);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -22,7 +43,16 @@ export function BookForm() {
     if (phone.replace(/\D/g, "").length < 10)
       next.phone = "Please enter a phone number we can reach you on.";
     setErrors(next);
-    if (Object.keys(next).length === 0) setDone(true);
+    if (Object.keys(next).length > 0) {
+      // Focus the first field with an error, so keyboard users land on it.
+      if (next.name) nameRef.current?.focus();
+      else phoneRef.current?.focus();
+      return;
+    }
+    const url = buildWhatsAppUrl(name, phone, service, day, message);
+    setWaUrl(url);
+    window.open(url, "_blank", "noopener,noreferrer");
+    setDone(true);
   };
 
   if (done) {
@@ -36,40 +66,36 @@ export function BookForm() {
           aria-hidden="true"
         />
         <h3 className="mt-3 text-xl font-bold text-teal-800">
-          Thanks, {name.trim()} — your request is noted.
+          Thanks, {name.trim()} — your request is ready in WhatsApp.
         </h3>
         <p className="mt-2 text-slate-600">
-          The clinic will call you at {phone.trim()} to confirm a{" "}
-          {day.toLowerCase()} appointment for {service.toLowerCase()}. If you
-          would rather talk now, WhatsApp{" "}
+          We opened WhatsApp with your appointment details filled in — a{" "}
+          {day.toLowerCase()} appointment for {service.toLowerCase()}. Press
+          send in WhatsApp and the clinic will confirm your time. If the
+          WhatsApp window did not open, use the button below.
+        </p>
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row">
           <a
-            href={clinic.whatsappUrl}
+            href={waUrl}
             target="_blank"
             rel="noreferrer"
-            className="font-semibold text-teal-800 underline underline-offset-2"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#25d366] px-6 py-3 font-bold text-white transition-colors hover:bg-[#1eb856]"
           >
-            {clinic.phoneDisplay}
-          </a>{" "}
-          or call{" "}
-          <a
-            href={`tel:${clinic.phoneTel}`}
-            className="font-semibold text-teal-800 underline underline-offset-2"
-          >
-            {clinic.phoneDisplay}
+            <ChatBubbleLeftRightIcon className="h-5 w-5" aria-hidden="true" />
+            Open WhatsApp again
           </a>
-          .
+          <button
+            type="button"
+            onClick={() => setDone(false)}
+            className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-teal-800 px-6 py-3 font-bold text-teal-800 transition-colors hover:bg-teal-50"
+          >
+            Make another request
+          </button>
+        </div>
+        <p className="mt-4 text-sm text-slate-500">
+          Preview site — the form opens WhatsApp on your phone; nothing is
+          stored on this website.
         </p>
-        <p className="mt-3 text-sm text-slate-500">
-          Preview form — no request is sent yet. In the live site, requests go
-          straight to the office.
-        </p>
-        <button
-          type="button"
-          onClick={() => setDone(false)}
-          className="mt-5 min-h-11 rounded-full border-2 border-teal-800 px-5 py-2 text-sm font-bold text-teal-800 transition-colors hover:bg-teal-50"
-        >
-          Make another request
-        </button>
       </div>
     );
   }
@@ -90,9 +116,10 @@ export function BookForm() {
             name="name"
             type="text"
             autoComplete="name"
-            placeholder="Ayesha Khan"
+            placeholder="Ayesha Khan…"
             value={name}
             onChange={(e) => setName(e.target.value)}
+            ref={nameRef}
             aria-invalid={!!errors.name}
             aria-describedby={errors.name ? "bk-name-err" : undefined}
             className={inputCls}
@@ -113,9 +140,10 @@ export function BookForm() {
             type="tel"
             autoComplete="tel"
             inputMode="tel"
-            placeholder="03XX XXXXXXX"
+            placeholder="03XX XXXXXXX…"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
+            ref={phoneRef}
             aria-invalid={!!errors.phone}
             aria-describedby={errors.phone ? "bk-phone-err" : undefined}
             className={inputCls}
@@ -201,7 +229,8 @@ export function BookForm() {
         </a>
       </div>
       <p className="text-sm text-slate-500">
-        No payment needed to book. We will confirm your time by phone.
+        No payment needed to book. Your request opens in WhatsApp — the
+        clinic confirms your time there.
       </p>
     </form>
   );

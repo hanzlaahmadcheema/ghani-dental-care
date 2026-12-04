@@ -15,6 +15,9 @@ export const clinic = {
   phoneTel: "+923334984980",
   whatsappUrl:
     "https://wa.me/923334984980?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20Ghani%20Dental%20Care.",
+  // Prefilled message for the floating WhatsApp button and the booking form.
+  whatsappBookUrl:
+    "https://wa.me/923334984980?text=Assalam-o-Alaikum%2C%20I%27d%20like%20to%20book%20an%20appointment%20at%20Ghani%20Dental%20Care.",
   email: "dr.usmanghani@live.com",
   // VERIFIED (gdclahore.com): Al-Murtaza Market, near Ittefaq Hospital,
   // Block-R Model Town, Lahore
@@ -24,6 +27,17 @@ export const clinic = {
   // VERIFIED (Google listing): 5.0 stars, 212 reviews
   rating: "5.0",
   reviewCount: 212,
+  // VERIFIED (gdclahore.com footer, 4 Dec 2026): the clinic's own social
+  // profiles, linked from its website.
+  social: {
+    facebook: "https://www.facebook.com/gdc.Lhr/",
+    instagram: "https://www.instagram.com/gdc.lhr",
+    linkedin: "https://www.linkedin.com/in/ghani-dental-care-7b5799323/",
+    youtube: "https://www.youtube.com/@Ghanidentalcare",
+  },
+  // VERIFIED (gdclahore.com): the clinic's own logo.
+  logoUrl:
+    "https://gdclahore.com/wp-content/uploads/2025/05/logo_Ghani-Dental-Care_GDC-Lahore.png",
   doctor: {
     name: "Dr. Muhammad Usman Ghani",
     title: "Specialist Orthodontist",
@@ -48,13 +62,17 @@ export type ServiceGroup = {
   items: string[];
   image?: string;
   imageAlt?: string;
+  /** True when the image is the clinic's own photo (gdclahore.com). */
+  imageOwn?: boolean;
 };
 
+// Service descriptions below are the clinic's own words from gdclahore.com
+// (fetched 4 Dec 2026) — factual definitions, not marketing copy invented here.
 export const serviceGroups: ServiceGroup[] = [
   {
     title: "Braces & Orthodontics",
     blurb:
-      "Straight teeth change more than a smile — they make cleaning easier and chewing better. Dr. Usman Ghani is a specialist orthodontist, so braces are what this clinic is known for.",
+      "Dental braces are devices used by dentists or orthodontists to straighten and align teeth. Braces can correct a wide range of dental issues, including crooked, gapped, rotated or crowded teeth.",
     items: [
       "Metal & ceramic braces",
       "Teeth straightening for teens & adults",
@@ -67,7 +85,7 @@ export const serviceGroups: ServiceGroup[] = [
   {
     title: "Cleaning & Prevention",
     blurb:
-      "Scaling, polishing and a proper check-up every six months keep small problems small. Most of the clinic's regular patients come for exactly this.",
+      "Scaling and polishing is a professional dental cleaning procedure that removes plaque, tartar (calculus), and surface stains from your teeth — above and below the gum line.",
     items: [
       "Scaling & polishing",
       "Cavity protection",
@@ -80,7 +98,7 @@ export const serviceGroups: ServiceGroup[] = [
   {
     title: "Whitening & Cosmetic",
     blurb:
-      "A brighter smile for a wedding, a job interview, or just for you. Professional whitening done properly — not a home kit that leaves your teeth sensitive.",
+      "Teeth whitening is a cosmetic dental procedure used to lighten the color of your teeth and remove stains and discoloration.",
     items: [
       "Professional teeth whitening",
       "Stain removal",
@@ -90,17 +108,22 @@ export const serviceGroups: ServiceGroup[] = [
   {
     title: "Implants & Missing Teeth",
     blurb:
-      "A missing tooth makes eating harder and the teeth beside it drift. Implants replace the whole tooth — root and crown — so it feels and works like your own.",
+      "Artificial tooth roots, typically made of titanium, that are surgically placed into the jawbone to provide a stable foundation for replacement teeth.",
     items: [
       "Dental implants",
-      "Bridges & dentures",
+      "Bridges & dentures, including Maryland bridges",
       "Implant-supported crowns",
+      "Oral surgery",
     ],
+    image:
+      "https://gdclahore.com/wp-content/uploads/2025/07/IMG-20250710-WA0023-686x500.jpg",
+    imageAlt: "Dental implant treatment at Ghani Dental Care",
+    imageOwn: true,
   },
   {
     title: "Fillings & Root Canal",
     blurb:
-      "A cavity caught early is a small filling. Left alone, it becomes a root canal — and a lot more pain. Come in when it starts, not when it stops you sleeping.",
+      "Root canal treatment (also called endodontic therapy) is a dental procedure used to treat infection or damage inside a tooth — and save it instead of removing it. A filling is a restorative material used to fill a cavity or repair a chipped or damaged tooth.",
     items: [
       "Tooth-coloured fillings",
       "Root canal treatment",
@@ -116,6 +139,48 @@ export const serviceGroups: ServiceGroup[] = [
       "First-visit friendly",
       "Family appointments together",
     ],
+    image:
+      "https://gdclahore.com/wp-content/uploads/2018/12/about1.jpg",
+    imageAlt: "A young patient learning to brush with a tooth model",
+    imageOwn: true,
+  },
+];
+
+// VERIFIED numbers only — Google rating/reviews, team size, and the count of
+// services on the clinic's own services list (whitening, braces, root canal,
+// scaling & polishing, cavity protection, implants, fillings, oral surgery,
+// cosmetic dentistry, general dentistry = 10).
+export const stats: {
+  value: number;
+  decimals?: number;
+  suffix?: string;
+  label: string;
+  sub: string;
+}[] = [
+  { value: 212, label: "Google reviews", sub: "From real patients" },
+  { value: 5.0, decimals: 1, suffix: " / 5", label: "Average rating", sub: "On Google" },
+  { value: 5, label: "Dentists on the team", sub: "Orthodontics, surgery & general" },
+  { value: 10, label: "Services under one roof", sub: "Braces to implants" },
+];
+
+// Photos from the clinic's own website gallery (gdclahore.com, Photo
+// Showcase) — real clinic photos, not stock. WA0022's large version returns
+// 404 on their site, so it is not used.
+export const gallery: { src: string; alt: string; caption: string }[] = [
+  {
+    src: "https://gdclahore.com/wp-content/uploads/2018/12/about1.jpg",
+    alt: "A young patient learning to brush with a tooth model",
+    caption: "Gentle care for children",
+  },
+  {
+    src: "https://gdclahore.com/wp-content/uploads/2025/07/IMG-20250710-WA0023-686x500.jpg",
+    alt: "Dental implant treatment at the clinic",
+    caption: "Implant treatment at the clinic",
+  },
+  {
+    src: "https://gdclahore.com/wp-content/uploads/2025/07/IMG-20250710-WA0027-686x500.jpg",
+    alt: "Dental treatment in progress at the clinic",
+    caption: "Care in progress at the clinic",
   },
 ];
 
@@ -142,8 +207,13 @@ export const reviews: { quote: string; note: string }[] = [
   },
   {
     quote:
-      "Whitening, scaling and regular check-ups — patients call the care outclass and recommend it to everyone.",
-    note: "Paraphrase of patient reviews — regular care and whitening are described as outstanding.",
+      "Whitening, scaling and regular check-ups — outstanding, every time. I trust Dr. Usman Ghani with my whole family's dental care.",
+    note: "Paraphrase of a patient review posted on the clinic's website — Ali Raza.",
+  },
+  {
+    quote:
+      "Outclass treatment and very friendly staff. Dr. Usman Ghani is competent and kind, and the work on my teeth was done really well.",
+    note: "Paraphrase of a patient review posted on the clinic's website — Salman Khan.",
   },
 ];
 

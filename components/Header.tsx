@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Bars3Icon, XMarkIcon, PhoneIcon } from "@heroicons/react/24/outline";
 import { clinic } from "@/lib/content";
 
@@ -33,6 +33,15 @@ function ToothMark({ className }: { className?: string }) {
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [logoFailed, setLogoFailed] = useState(false);
+  const logoRef = useRef<HTMLImageElement>(null);
+
+  // onError alone is not enough: if the image fails BEFORE hydration, React
+  // never sees the error event. Check after mount too.
+  useEffect(() => {
+    const img = logoRef.current;
+    if (img && img.complete && img.naturalWidth === 0) setLogoFailed(true);
+  }, []);
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 shadow-sm backdrop-blur">
@@ -41,9 +50,28 @@ export function Header() {
           href="#top"
           className="flex min-h-11 items-center gap-2 text-[1.05rem] font-extrabold leading-none tracking-tight text-teal-800 md:text-xl"
           onClick={() => setMobileOpen(false)}
+          aria-label="Ghani Dental Care — back to top"
         >
-          <ToothMark className="h-8 w-8 shrink-0 md:h-9 md:w-9" />
-          <span className="whitespace-nowrap">{clinic.name}</span>
+          {logoFailed ? (
+            <>
+              <ToothMark className="h-8 w-8 shrink-0 md:h-9 md:w-9" />
+              <span className="whitespace-nowrap">{clinic.name}</span>
+            </>
+          ) : (
+            // The clinic's own logo (gdclahore.com). White background, so it
+            // blends with the white header; falls back to the tooth mark if
+            // their site ever stops serving it.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              ref={logoRef}
+              src={clinic.logoUrl}
+              alt="Ghani Dental Care — Restoring Smiles"
+              width={294}
+              height={100}
+              onError={() => setLogoFailed(true)}
+              className="h-9 w-auto shrink-0 md:h-10"
+            />
+          )}
         </Link>
 
         <nav className="hidden items-center gap-5 lg:flex" aria-label="Primary">

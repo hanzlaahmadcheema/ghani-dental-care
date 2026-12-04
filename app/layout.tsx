@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { DisclaimerBanner } from "@/components/DisclaimerBanner";
 import { MobileActionBar } from "@/components/MobileActionBar";
+import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 
 export const metadata: Metadata = {
   title: "Ghani Dental Care — Gentle Family Dentistry in Model Town, Lahore",
@@ -18,6 +19,7 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <meta name="theme-color" content="#0a2420" />
+        <link rel="preconnect" href="https://gdclahore.com" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
@@ -48,6 +50,7 @@ export default function RootLayout({
         </main>
         <Footer />
         <MobileActionBar />
+        <WhatsAppFloat />
       </body>
     </html>
   );

@@ -1,12 +1,19 @@
 import Link from "next/link";
-import { PhoneIcon, MapPinIcon } from "@heroicons/react/24/outline";
+import { PhoneIcon, MapPinIcon, ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
 import { clinic, hours } from "@/lib/content";
+
+const SOCIAL_LINKS = [
+  { label: "Facebook", href: clinic.social.facebook },
+  { label: "Instagram", href: clinic.social.instagram },
+  { label: "LinkedIn", href: clinic.social.linkedin },
+  { label: "YouTube", href: clinic.social.youtube },
+];
 
 export function Footer() {
   const openDays = hours.filter((h) => h.open);
   return (
     <footer className="bg-teal-900 text-teal-100">
-      <div className="container-responsive grid gap-10 py-14 md:grid-cols-3">
+      <div className="container-responsive grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <p className="text-xl font-extrabold tracking-tight text-white">
             {clinic.name}
@@ -86,6 +93,30 @@ export function Footer() {
             Book a visit
           </Link>
         </div>
+
+        <div>
+          <p className="text-sm font-bold uppercase tracking-wide text-white">
+            Follow the clinic
+          </p>
+          <ul className="mt-3 space-y-2.5 text-[0.95rem]">
+            {SOCIAL_LINKS.map((s) => (
+              <li key={s.label}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-white underline-offset-2 hover:underline"
+                >
+                  {s.label}
+                  <ArrowTopRightOnSquareIcon className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-[0.95rem] leading-relaxed">
+            See the clinic&apos;s latest updates on social media.
+          </p>
+        </div>
       </div>
 
       <div className="border-t border-white/10">
@@ -95,7 +126,8 @@ export function Footer() {
           </p>
           <p>
             Preview website built from public information — details can be
-            corrected on request. Photography: Unsplash.
+            corrected on request. Clinic photos from gdclahore.com · Other
+            photography: Unsplash.
           </p>
         </div>
       </div>
